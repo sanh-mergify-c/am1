@@ -6,9 +6,3 @@ merge_protections:
       - base = main
     success_conditions:
       - "#approved-reviews-by >= 1"
-pull_request_rules:
-  - name: remove outdated reviews
-    conditions:
-      - base = main
-    actions:
-      dismiss_reviews: {}
