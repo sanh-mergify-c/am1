@@ -1,10 +1,14 @@
 merge_protections_settings:
   auto_merge_conditions: true
 merge_protections:
-  - name: scanned or approved
+  - name: approved
     if:
       - base = main
     success_conditions:
-      - or:
-          - "check-success = security-scan"
-          - "#approved-reviews-by >= 1"
+      - "#approved-reviews-by >= 1"
+pull_request_rules:
+  - name: remove outdated reviews
+    conditions:
+      - base = main
+    actions:
+      dismiss_reviews: {}
